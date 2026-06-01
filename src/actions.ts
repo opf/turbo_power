@@ -30,19 +30,42 @@ export * from "./actions/turbo"
 export * from "./actions/turbo_progress_bar"
 export * from "./actions/turbo_frame"
 
-export function register(streamActions: TurboStreamActions) {
-  Attributes.registerAttributesActions(streamActions)
-  Browser.registerBrowserActions(streamActions)
-  Debug.registerDebugActions(streamActions)
-  Deprecated.registerDeprecatedActions(streamActions)
-  Document.registerDocumentActions(streamActions)
-  DOM.registerDOMActions(streamActions)
-  Events.registerEventsActions(streamActions)
-  Form.registerFormActions(streamActions)
-  History.registerHistoryActions(streamActions)
-  Notification.registerNotificationActions(streamActions)
-  Storage.registerStorageActions(streamActions)
-  Turbo.registerTurboActions(streamActions)
-  TurboProgressBar.registerTurboProgressBarActions(streamActions)
-  TurboFrame.registerTurboFrameActions(streamActions)
+export interface ActionGroup {
+  register(streamActions: TurboStreamActions): void
+}
+
+export const AttributeActions: ActionGroup = { register: Attributes.registerAttributesActions }
+export const BrowserActions: ActionGroup = { register: Browser.registerBrowserActions }
+export const DebugActions: ActionGroup = { register: Debug.registerDebugActions }
+export const DeprecatedActions: ActionGroup = { register: Deprecated.registerDeprecatedActions }
+export const DocumentActions: ActionGroup = { register: Document.registerDocumentActions }
+export const DOMActions: ActionGroup = { register: DOM.registerDOMActions }
+export const EventActions: ActionGroup = { register: Events.registerEventsActions }
+export const FormActions: ActionGroup = { register: Form.registerFormActions }
+export const HistoryActions: ActionGroup = { register: History.registerHistoryActions }
+export const NotificationActions: ActionGroup = { register: Notification.registerNotificationActions }
+export const StorageActions: ActionGroup = { register: Storage.registerStorageActions }
+export const TurboActions: ActionGroup = { register: Turbo.registerTurboActions }
+export const TurboProgressBarActions: ActionGroup = { register: TurboProgressBar.registerTurboProgressBarActions }
+export const TurboFrameActions: ActionGroup = { register: TurboFrame.registerTurboFrameActions }
+
+export const allActionGroups: ActionGroup[] = [
+  AttributeActions,
+  BrowserActions,
+  DebugActions,
+  DeprecatedActions,
+  DocumentActions,
+  DOMActions,
+  EventActions,
+  FormActions,
+  HistoryActions,
+  NotificationActions,
+  StorageActions,
+  TurboActions,
+  TurboProgressBarActions,
+  TurboFrameActions,
+]
+
+export function register(streamActions: TurboStreamActions, actionGroups: ActionGroup[] = allActionGroups) {
+  actionGroups.forEach((group) => group.register(streamActions))
 }
